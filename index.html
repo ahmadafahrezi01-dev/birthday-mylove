@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tes Halaman</title>
+  <title>Selamat Ulang Tahun, Tika!</title>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
-    // Otomatis deteksi nama repo di GitHub Pages (contoh: /kejutan-tika/)
     const pathParts = window.location.pathname.split("/").filter(Boolean);
     const repoScope = pathParts.length > 0 ? `/${pathParts[0]}/` : "/";
     const workerPath = pathParts.length > 0
@@ -20,108 +19,366 @@
         safari_web_id: "web.onesignal.auto.3cfe9839-ceab-4809-9212-172318dbfb2e",
         serviceWorkerParam: { scope: repoScope },
         serviceWorkerPath: workerPath,
-        notifyButton: {
-          enable: false,
-        },
+        notifyButton: { enable: false },
       });
-
-      const statusEl = document.getElementById("status");
-      if (OneSignal.Notifications.permission) {
-        statusEl.textContent = "Notifikasi sudah aktif.";
-        statusEl.style.color = "#0f766e";
-      }
     });
-
-    function aktifkanNotifikasi() {
-      const btn = document.getElementById("btn-izin");
-      const statusEl = document.getElementById("status");
-      btn.disabled = true;
-      btn.textContent = "Meminta izin...";
-      statusEl.textContent = "";
-
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function(OneSignal) {
-        try {
-          await OneSignal.Notifications.requestPermission();
-          if (OneSignal.Notifications.permission) {
-            statusEl.textContent = "Berhasil! Notifikasi sudah diizinkan.";
-            statusEl.style.color = "#0f766e";
-            btn.textContent = "Sudah Aktif";
-          } else {
-            statusEl.textContent = "Izin ditolak atau diblokir browser. Coba cek pengaturan situs.";
-            statusEl.style.color = "#b91c1c";
-            btn.disabled = false;
-            btn.textContent = "Coba Lagi";
-          }
-        } catch (err) {
-          statusEl.textContent = "Gagal: " + err.message;
-          statusEl.style.color = "#b91c1c";
-          btn.disabled = false;
-          btn.textContent = "Aktifkan Notifikasi";
-        }
-      });
-    }
   </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
+      background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 60%, #3b82f6 100%);
+      color: #f8fafc;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
       padding: 20px;
+      overflow-x: hidden;
+      position: relative;
     }
-    .card {
-      background: #ffffff;
+
+    canvas#confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      max-width: 380px;
-      padding: 32px 24px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
     }
-    h2 {
-      font-size: 20px;
-      margin-bottom: 10px;
+
+    .balloons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -80px;
+      width: 34px;
+      height: 44px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(-4deg); }
+      50% { transform: translateY(-55vh) translateX(14px) rotate(4deg); }
+      100% { transform: translateY(-120vh) translateX(-10px) rotate(-4deg); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
+      width: 100%;
+      max-width: 400px;
+      padding: 32px 24px 28px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    p {
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    /* Animasi karakter lucu */
+    .character-wrap {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 10px;
+      animation: bounceSlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .wave-hand {
+      transform-origin: 128px 108px;
+      animation: wave 1.4s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    .flame {
+      transform-origin: 85px 76px;
+      animation: flicker 0.35s ease-in-out infinite alternate;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.12) rotate(3deg); }
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
       font-size: 14px;
       color: #475569;
+      margin-bottom: 20px;
       line-height: 1.5;
-      margin-bottom: 24px;
     }
-    button {
+
+    .btn-action {
       width: 100%;
-      padding: 12px 20px;
+      padding: 13px 20px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: #ffffff;
-      background-color: #1e3a8a;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: background-color 0.2s;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    button:hover { background-color: #172554; }
-    button:disabled { background-color: #94a3b8; cursor: not-allowed; }
-    #status {
-      margin-top: 16px;
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .wish-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 16px;
+      background: #f1f5f9;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 12px;
+      text-align: left;
+      animation: fadeSlide 0.5s ease forwards;
+    }
+
+    .wish-box.show {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wish-box p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .wish-box p:last-child {
       margin-bottom: 0;
-      font-size: 13px;
-      font-weight: 500;
+    }
+
+    .sign {
+      font-weight: 700;
+      color: #1e3a8a;
+      text-align: right;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
+  <canvas id="confetti"></canvas>
+  <div class="balloons" id="balloons"></div>
+
   <div class="card">
-    <h2>Tes Tampilan</h2>
-    <p>Klik tombol di bawah, lalu pilih <b>Allow / Izinkan</b> saat pop-up browser muncul.</p>
-    <button id="btn-izin" onclick="aktifkanNotifikasi()">Aktifkan Notifikasi</button>
-    <p id="status"></p>
+    <div class="badge">1 Januari 2027</div>
+
+    <!-- Karakter Beruang Lucu Pegang Kue Ulang Tahun -->
+    <div class="character-wrap">
+      <svg viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <!-- Telinga -->
+        <circle cx="52" cy="48" r="16" fill="#c08457"/>
+        <circle cx="52" cy="48" r="9" fill="#f3d5b5"/>
+        <circle cx="118" cy="48" r="16" fill="#c08457"/>
+        <circle cx="118" cy="48" r="9" fill="#f3d5b5"/>
+
+        <!-- Topi Ulang Tahun -->
+        <polygon points="85,12 63,46 107,46" fill="#2563eb"/>
+        <circle cx="85" cy="12" r="5" fill="#facc15"/>
+        <path d="M68,38 L102,38" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Badan -->
+        <ellipse cx="85" cy="126" rx="40" ry="34" fill="#c08457"/>
+        <ellipse cx="85" cy="130" rx="26" ry="22" fill="#f3d5b5"/>
+
+        <!-- Kepala -->
+        <ellipse cx="85" cy="76" rx="42" ry="36" fill="#c08457"/>
+        <!-- Moncong -->
+        <ellipse cx="85" cy="88" rx="16" ry="12" fill="#f3d5b5"/>
+        <ellipse cx="85" cy="83" rx="5" ry="3.5" fill="#3b2f2f"/>
+        <!-- Senyum -->
+        <path d="M77,91 Q85,97 93,91" fill="none" stroke="#3b2f2f" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Pipi Merona -->
+        <ellipse cx="59" cy="86" rx="7" ry="4" fill="#f472b6" opacity="0.55"/>
+        <ellipse cx="111" cy="86" rx="7" ry="4" fill="#f472b6" opacity="0.55"/>
+        <!-- Mata -->
+        <circle cx="67" cy="72" r="4.5" fill="#1e293b"/>
+        <circle cx="68.5" cy="70.5" r="1.5" fill="#ffffff"/>
+        <circle cx="103" cy="72" r="4.5" fill="#1e293b"/>
+        <circle cx="104.5" cy="70.5" r="1.5" fill="#ffffff"/>
+
+        <!-- Tangan melambai -->
+        <g class="wave-hand">
+          <ellipse cx="132" cy="108" rx="11" ry="18" transform="rotate(-25 132 108)" fill="#c08457"/>
+        </g>
+
+        <!-- Kue Ulang Tahun -->
+        <g transform="translate(0, 26)">
+          <!-- Piring -->
+          <ellipse cx="85" cy="112" rx="34" ry="7" fill="#e2e8f0"/>
+          <!-- Layer kue -->
+          <rect x="61" y="88" width="48" height="24" rx="6" fill="#f472b6"/>
+          <path d="M61,94 Q67,102 73,94 Q79,102 85,94 Q91,102 97,94 Q103,102 109,94 L109,88 Q109,84 103,84 L67,84 Q61,84 61,88 Z" fill="#ffffff"/>
+          <!-- Lilin -->
+          <rect x="82" y="66" width="6" height="18" rx="2" fill="#facc15"/>
+          <g class="flame" id="flame">
+            <path d="M85,52 C91,60 91,67 85,67 C79,67 79,60 85,52 Z" fill="#f97316"/>
+            <path d="M85,57 C88,61 88,65 85,65 C82,65 82,61 85,57 Z" fill="#fef08a"/>
+          </g>
+        </g>
+
+        <!-- Tangan kiri pegang kue -->
+        <ellipse cx="47" cy="118" rx="11" ry="15" transform="rotate(35 47 118)" fill="#c08457"/>
+      </svg>
+    </div>
+
+    <h1>Selamat Ulang Tahun ke-22, Tika!</h1>
+    <p class="subtitle">Coba tiup lilinnya dulu dengan klik tombol di bawah ya.</p>
+
+    <button class="btn-action" id="btn-wish" onclick="tiupLilin()">Tiup Lilin & Buka Ucapan</button>
+
+    <div class="wish-box" id="wish-box">
+      <p>Selamat bertambah usia, Tika! Semoga di umur 22 ini semua langkahmu dilancarkan—sehat terus, makin bahagia, dan selalu diberi kemudahan di setiap rencana dan kegiatanmu.</p>
+      <p>Terima kasih sudah selalu hadir dan bikin hari-hari terasa lebih ringan. Tetap jadi Tika yang hangat dan penuh semangat ya!</p>
+      <p class="sign">— Dari Mada</p>
+    </div>
   </div>
+
+  <script>
+    // Buat balon melayang
+    const colors = ["#60a5fa", "#f472b6", "#facc15", "#34d399", "#a78bfa"];
+    const balloonWrap = document.getElementById("balloons");
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = Math.random() * 94 + "%";
+      b.style.background = colors[i % colors.length];
+      b.style.animationDuration = 8 + Math.random() * 7 + "s";
+      b.style.animationDelay = Math.random() * 5 + "s";
+      balloonWrap.appendChild(b);
+    }
+
+    // Konfeti canvas
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function spawnConfetti(count) {
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 100,
+          w: 6 + Math.random() * 6,
+          h: 6 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10,
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        if (p.y > canvas.height + 20) pieces.splice(idx, 1);
+      });
+      if (pieces.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+      }
+    }
+
+    let sudahDitiup = false;
+    function tiupLilin() {
+      document.getElementById("flame").classList.add("out");
+      document.getElementById("wish-box").classList.add("show");
+      spawnConfetti(110);
+
+      const btn = document.getElementById("btn-wish");
+      if (!sudahDitiup) {
+        sudahDitiup = true;
+        btn.textContent = "Tabur Konfeti Lagi!";
+      }
+    }
+  </script>
 </body>
 </html>
