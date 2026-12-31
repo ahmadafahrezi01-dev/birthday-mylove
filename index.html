@@ -3,20 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selamat Ulang Tahun, Mylove!</title>
+  <title>Selamat Ulang Tahun, Mylove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-base: #faf5f3;
+      --bg-glow: #f3e1e4;
+      --surface: #fffdfd;
+      --surface-soft: #f9f1f2;
+      --border: #ead8dc;
+      --text-main: #3a2328;
+      --text-muted: #785b61;
+      --accent: #a64d5f;
+      --accent-hover: #8e3e4e;
+      --shadow-soft: 0 18px 45px rgba(58, 35, 40, 0.06);
+      --shadow-btn: 0 6px 18px rgba(166, 77, 95, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
       min-height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
     }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(160deg, #ffe4ec 0%, #fbcfe8 48%, #f472b6 100%);
-      color: #831843;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, var(--bg-glow) 0%, transparent 48%),
+        radial-gradient(circle at 82% 85%, #f5e5e8 0%, transparent 45%),
+        var(--bg-base);
+      color: var(--text-main);
       position: relative;
       -webkit-overflow-scrolling: touch;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Layar Depan Full Foto */
@@ -24,12 +51,21 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background-color: #000000;
+      background-color: #1a1214;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 0 20px 44px;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      padding: 0 24px 48px;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    .cover-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(22, 12, 14, 0.55) 0%, rgba(22, 12, 14, 0.08) 38%, transparent 65%);
+      pointer-events: none;
+      z-index: 1;
     }
 
     .cover-screen.hidden {
@@ -47,42 +83,31 @@
       object-position: center;
     }
 
-    /* Tombol kecil putih teks hitam */
     .btn-open {
       position: relative;
       z-index: 2;
       background-color: #ffffff;
-      color: #000000;
+      color: #1f1719;
       border: none;
       border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 13.5px;
+      padding: 12px 26px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-      transition: transform 0.15s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn-open:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
-    /* Halaman Kejutan Utama (bisa di-scroll) */
-    .main-stage {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 28px 18px 60px;
-      position: relative;
-    }
-
+    /* Layer Efek Halus */
     canvas#confetti {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
@@ -99,60 +124,64 @@
 
     .float-heart {
       position: absolute;
-      bottom: -60px;
-      color: #ec4899;
-      opacity: 0.72;
+      bottom: -40px;
+      opacity: 0.28;
       animation: floatUp linear infinite;
-      filter: drop-shadow(0 2px 6px rgba(219, 39, 119, 0.25));
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) translateX(0) rotate(-6deg) scale(0.9); }
-      50% { transform: translateY(-55vh) translateX(14px) rotate(8deg) scale(1.05); }
-      100% { transform: translateY(-120vh) translateX(-10px) rotate(-6deg) scale(0.95); }
+      0% { transform: translateY(0) translateX(0) rotate(-4deg); }
+      50% { transform: translateY(-55vh) translateX(12px) rotate(6deg); }
+      100% { transform: translateY(-115vh) translateX(-8px) rotate(-4deg); }
     }
 
-    .card {
+    /* Stage Utama */
+    .main-stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 72px;
+      gap: 20px;
       position: relative;
       z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      color: #4a044e;
+    }
+
+    /* Kartu Surat Ucapan */
+    .card {
+      background: var(--surface);
       width: 100%;
-      max-width: 400px;
-      padding: 30px 22px 26px;
-      border-radius: 26px;
+      max-width: 420px;
+      padding: 40px 28px 34px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
       text-align: center;
-      border: 2px solid #fbcfe8;
-      box-shadow: 0 20px 50px rgba(190, 24, 93, 0.22);
-      transform: scale(0.92) translateY(16px);
+      transform: translateY(18px);
       opacity: 0;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
     }
 
     .card.active {
-      transform: scale(1) translateY(0);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .badge {
+    .date-label {
       display: inline-block;
-      background: #fce7f3;
-      color: #be185d;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
-      border: 1px solid #f9a8d4;
+      color: var(--accent);
+      margin-bottom: 22px;
     }
 
     .character-wrap {
-      width: 180px;
-      height: 175px;
-      margin: 0 auto 8px;
-      animation: bounceSlow 2.4s ease-in-out infinite;
+      width: 164px;
+      height: 164px;
+      margin: 0 auto 20px;
+      animation: floatGentle 3.6s ease-in-out infinite;
     }
 
     .custom-character {
@@ -162,79 +191,43 @@
       display: block;
     }
 
-    @keyframes bounceSlow {
+    @keyframes floatGentle {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .tail-wag {
-      transform-origin: 118px 136px;
-      animation: wag 1.6s ease-in-out infinite;
-    }
-
-    @keyframes wag {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(14deg); }
-    }
-
-    .wave-hand {
-      transform-origin: 126px 110px;
-      animation: wave 1.4s ease-in-out infinite;
-    }
-
-    @keyframes wave {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-18deg); }
-    }
-
-    .mini-heart {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulseHeart 1.5s ease-in-out infinite;
-    }
-
-    @keyframes pulseHeart {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
-
-    .flame {
-      transform-origin: 85px 62px;
-      animation: flicker 0.35s ease-in-out infinite alternate;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .flame.out {
-      opacity: 0;
-      transform: scale(0);
-    }
-
-    @keyframes flicker {
-      0% { transform: scale(1) rotate(-3deg); }
-      100% { transform: scale(1.12) rotate(3deg); }
+      50% { transform: translateY(-6px); }
     }
 
     h1 {
-      font-size: 22px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 29px;
+      font-weight: 500;
       line-height: 1.25;
-      color: #9d174d;
-      margin-bottom: 12px;
+      letter-spacing: -0.2px;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      width: 42px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 22px;
     }
 
     .wish-box {
-      padding: 16px;
-      background: #fff1f5;
-      border-left: 4px solid #ec4899;
-      border-radius: 14px;
       text-align: left;
-      margin-bottom: 16px;
+      margin-bottom: 28px;
     }
 
     .wish-box p {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: #500724;
-      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .wish-box p:first-child {
+      color: var(--text-main);
+      font-weight: 500;
     }
 
     .wish-box p:last-child {
@@ -242,61 +235,66 @@
     }
 
     .sign {
-      font-weight: 700;
-      color: #db2777;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--accent);
       text-align: right;
-      margin-top: 6px;
+      margin-top: 18px;
     }
 
     .btn-more {
       width: 100%;
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, #db2777, #f472b6);
-      border: none;
-      border-radius: 12px;
+      padding: 13px 20px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--accent);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-more:hover {
+      background: #f3e6e9;
     }
 
     .btn-more:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    /* Bagian Reward Makanan */
+    /* Kartu Reward */
     .reward-card {
-      margin-top: 20px;
-      position: relative;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      color: #4a044e;
+      background: var(--surface);
       width: 100%;
-      max-width: 400px;
-      padding: 24px 20px 26px;
-      border-radius: 24px;
+      max-width: 420px;
+      padding: 32px 26px 28px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
       text-align: center;
-      border: 2px solid #fbcfe8;
-      box-shadow: 0 16px 40px rgba(190, 24, 93, 0.18);
     }
 
     .reward-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.5;
-      color: #9d174d;
-      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      padding: 0 4px;
     }
 
     .reward-arena {
       position: relative;
       width: 100%;
-      min-height: 185px;
-      background: #fff1f5;
-      border: 1.5px dashed #f9a8d4;
-      border-radius: 16px;
-      padding: 14px;
+      min-height: 176px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
@@ -305,39 +303,45 @@
     }
 
     .btn-food {
-      padding: 13px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      border: 2px solid #f472b6;
+      padding: 13px 12px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
       border-radius: 12px;
       background: #ffffff;
-      color: #9d174d;
+      color: var(--text-main);
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.12);
-      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+      box-shadow: 0 3px 10px rgba(58, 35, 40, 0.04);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
       z-index: 2;
       touch-action: manipulation;
     }
 
+    .btn-food:hover {
+      border-color: var(--accent);
+    }
+
     .btn-food:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .btn-food.runaway {
-      transition: left 0.18s ease, top 0.18s ease;
+      transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), top 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Pop-up Modal Hadiah */
+    /* Pop-up Hadiah */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(74, 4, 78, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(38, 22, 26, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -351,44 +355,61 @@
     }
 
     .modal-box {
-      background: #ffffff;
-      border: 2px solid #fbcfe8;
-      border-radius: 24px;
-      padding: 28px 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 26px 28px;
       width: 100%;
       max-width: 340px;
       text-align: center;
-      box-shadow: 0 24px 50px rgba(131, 24, 67, 0.3);
-      transform: scale(0.88);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 24px 60px rgba(38, 22, 26, 0.18);
+      transform: translateY(10px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .modal-overlay.show .modal-box {
-      transform: scale(1);
+      transform: translateY(0) scale(1);
     }
 
-    .modal-emoji {
-      font-size: 40px;
-      margin-bottom: 10px;
+    .modal-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
 
     .modal-text {
-      font-size: 16px;
-      font-weight: 700;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 19px;
+      font-weight: 500;
       line-height: 1.5;
-      color: #9d174d;
-      margin-bottom: 20px;
+      color: var(--text-main);
+      margin-bottom: 24px;
     }
 
     .btn-close-modal {
-      background: linear-gradient(135deg, #db2777, #f472b6);
+      background: var(--accent);
       color: #ffffff;
       border: none;
-      border-radius: 12px;
-      padding: 11px 26px;
-      font-size: 14px;
-      font-weight: 700;
+      border-radius: 999px;
+      padding: 11px 30px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
       cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-close-modal:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-close-modal:active {
+      transform: scale(0.96);
     }
   </style>
 </head>
@@ -402,67 +423,68 @@
   <canvas id="confetti"></canvas>
   <div class="floating-layer" id="hearts-bg"></div>
 
-  <!-- Halaman Animasi, Ucapan & Reward -->
+  <!-- Halaman Utama -->
   <div class="main-stage">
-    <div class="card" id="main-card">
-      <div class="badge">1 Januari 2027 ♥</div>
+    <article class="card" id="main-card">
+      <div class="date-label">01 &middot; 01 &middot; 2027</div>
 
       <div class="character-wrap">
         <img src="karakter.png" alt="Karakter Ulang Tahun" class="custom-character">
       </div>
 
-      <h1>Happy Birthday Mylove!</h1>
+      <h1>Happy Birthday, Mylove</h1>
+      <div class="divider"></div>
 
       <div class="wish-box">
         <p>Selamat ulang tahun ke-22, Sayangkuu! 🤍</p>
         <p>Semoga di usia yang baru ini, sayang selalu diberikan umur yang barokah, sehat selalu, kelancaran dalam karir wabil khusus setelah magang, serta rezeki yang terus mengalir lancar. Semoga sayang juga selalu dijauhkan dari segala musibah dan penyakit, dan dikelilingi hal-hal baik setiap harinya.</p>
         <p>Mas selalu berharap dan mendoakan yang terbaik buat sayang, juga buat hubungan kita ke depannya. Maaf ya kalau selama ini ada perkataan atau perbuatan mas yang bikin sayang sakit hati bahkan sampai menangis. Terima kasih sudah selalu sabar dan tetap berada sampai hari ini.</p>
-        <p>Sekali lagi, selamat ulang tahun ya sayangkuu cintaku. Bahagia terus! 💖</p>
-        <p class="sign">— Form your Handsome and Cool Boy (Mada.Jr) ♥</p>
+        <p>Sekali lagi, selamat ulang tahun ya sayangkuu cintaku. Bahagia terus!</p>
+        <p class="sign">&mdash; From your Handsome and Cool Boy (Mada.Jr)</p>
       </div>
 
-      <button class="btn-more" onclick="spawnConfetti(90)">Tabur Love & Konfeti Lagi! ♥</button>
-    </div>
+      <button class="btn-more" onclick="spawnConfetti(75)">Tabur Konfeti Lagi</button>
+    </article>
 
     <!-- Bagian Reward Makanan -->
-    <div class="reward-card">
-      <div class="badge">Reward Spesial</div>
-      <p class="reward-title">Sebagai reward, pilih salah satu makanan di bawah ini, nanti ku traktir 4x selama bulan Januari</p>
+    <section class="reward-card">
+      <div class="date-label" style="margin-bottom: 12px;">Reward Spesial</div>
+      <p class="reward-title">Sebagai reward, pilih salah satu makanan di bawah ini, nanti ku traktir 4x selama bulan Januari.</p>
 
       <div class="reward-arena" id="arena">
-        <button class="btn-food" onclick="pilihMakanan('Salad')">🥗 Salad</button>
-        <button class="btn-food" onclick="pilihMakanan('Kukusan')">🥦 Kukusan</button>
-        <button class="btn-food runaway" id="btn-bakso" onclick="kabur(this, event)">🍜 Bakso</button>
-        <button class="btn-food runaway" id="btn-seblak" onclick="kabur(this, event)">🌶️ Seblak</button>
+        <button class="btn-food" onclick="pilihMakanan('Salad')">Salad</button>
+        <button class="btn-food" onclick="pilihMakanan('Kukusan')">Kukusan</button>
+        <button class="btn-food runaway" id="btn-bakso" onclick="kabur(this, event)">Bakso</button>
+        <button class="btn-food runaway" id="btn-seblak" onclick="kabur(this, event)">Seblak</button>
       </div>
-    </div>
+    </section>
   </div>
 
   <!-- Pop-up Hadiah -->
   <div class="modal-overlay" id="reward-modal">
     <div class="modal-box">
-      <div class="modal-emoji">🎉💖</div>
+      <div class="modal-kicker">Selamat</div>
       <p class="modal-text" id="modal-text"></p>
-      <button class="btn-close-modal" onclick="tutupModal()">Oke, Siap! ♥</button>
+      <button class="btn-close-modal" onclick="tutupModal()">Oke, Siap</button>
     </div>
   </div>
 
   <script>
-    const heartColors = ["#ec4899", "#f472b6", "#fb7185", "#f9a8d4", "#e11d48"];
+    // Aksen hati lembut melayang di background
+    const heartColors = ["#d99aa6", "#c97b8a", "#e6bcc4", "#b85d6f"];
     const heartsBg = document.getElementById("hearts-bg");
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 10; i++) {
       const h = document.createElement("div");
       h.className = "float-heart";
-      h.textContent = "❤";
+      h.innerHTML = `<svg width="${12 + Math.random() * 10}" height="${12 + Math.random() * 10}" viewBox="0 0 24 24" fill="${heartColors[i % heartColors.length]}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
       h.style.left = Math.random() * 94 + "%";
-      h.style.fontSize = 16 + Math.random() * 18 + "px";
-      h.style.color = heartColors[i % heartColors.length];
-      h.style.animationDuration = 8 + Math.random() * 7 + "s";
-      h.style.animationDelay = Math.random() * 5 + "s";
+      h.style.animationDuration = 12 + Math.random() * 9 + "s";
+      h.style.animationDelay = Math.random() * 6 + "s";
       heartsBg.appendChild(h);
     }
 
-    const confettiColors = ["#ec4899", "#f472b6", "#fb7185", "#fbcfe8", "#fde047", "#ffffff"];
+    // Konfeti bernuansa rose, champagne & blush
+    const confettiColors = ["#b85d6f", "#d99aa6", "#e8c4ca", "#e6cfa8", "#ffffff"];
     const canvas = document.getElementById("confetti");
     const ctx = canvas.getContext("2d");
     let pieces = [];
@@ -479,15 +501,15 @@
       for (let i = 0; i < count; i++) {
         pieces.push({
           x: Math.random() * canvas.width,
-          y: -10 - Math.random() * 100,
-          w: 6 + Math.random() * 6,
-          h: 6 + Math.random() * 8,
+          y: -10 - Math.random() * 90,
+          w: 5 + Math.random() * 5,
+          h: 5 + Math.random() * 7,
           color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-          vx: (Math.random() - 0.5) * 4,
-          vy: 3 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.5 + Math.random() * 3.2,
           rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 10,
-          isHeart: Math.random() > 0.55,
+          vrot: (Math.random() - 0.5) * 8,
+          isHeart: Math.random() > 0.65,
         });
       }
       if (!animId) animateConfetti();
@@ -515,7 +537,7 @@
         ctx.translate(p.x, p.y);
         ctx.rotate((p.rot * Math.PI) / 180);
         if (p.isHeart) {
-          drawHeart(0, -p.w / 2, p.w + 4, p.color);
+          drawHeart(0, -p.w / 2, p.w + 3, p.color);
         } else {
           ctx.fillStyle = p.color;
           ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
@@ -535,15 +557,15 @@
       document.getElementById("main-card").classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => {
-        spawnConfetti(120);
-      }, 450);
+        spawnConfetti(85);
+      }, 400);
     }
 
     function kabur(btn, event) {
       if (event) event.preventDefault();
       const arena = document.getElementById("arena");
-      const maxX = Math.max(10, arena.clientWidth - btn.offsetWidth - 16);
-      const maxY = Math.max(10, arena.clientHeight - btn.offsetHeight - 16);
+      const maxX = Math.max(12, arena.clientWidth - btn.offsetWidth - 16);
+      const maxY = Math.max(12, arena.clientHeight - btn.offsetHeight - 16);
 
       const newX = Math.floor(Math.random() * maxX) + 8;
       const newY = Math.floor(Math.random() * maxY) + 8;
@@ -558,7 +580,7 @@
       const text = `Selamat!! Anda Berhak Mendapatkan Hadiah Traktir ${nama} 4x selama bulan Januari`;
       document.getElementById("modal-text").textContent = text;
       document.getElementById("reward-modal").classList.add("show");
-      spawnConfetti(100);
+      spawnConfetti(75);
     }
 
     function tutupModal() {
