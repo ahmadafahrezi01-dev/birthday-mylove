@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday, My Love!</title>
+  <title>Tes Halaman</title>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
+    // Otomatis deteksi nama repo di GitHub Pages (contoh: /kejutan-tika/)
     const pathParts = window.location.pathname.split("/").filter(Boolean);
     const repoScope = pathParts.length > 0 ? `/${pathParts[0]}/` : "/";
     const workerPath = pathParts.length > 0
@@ -19,633 +20,108 @@
         safari_web_id: "web.onesignal.auto.3cfe9839-ceab-4809-9212-172318dbfb2e",
         serviceWorkerParam: { scope: repoScope },
         serviceWorkerPath: workerPath,
-        notifyButton: { enable: false },
+        notifyButton: {
+          enable: false,
+        },
       });
+
+      const statusEl = document.getElementById("status");
+      if (OneSignal.Notifications.permission) {
+        statusEl.textContent = "Notifikasi sudah aktif.";
+        statusEl.style.color = "#0f766e";
+      }
     });
+
+    function aktifkanNotifikasi() {
+      const btn = document.getElementById("btn-izin");
+      const statusEl = document.getElementById("status");
+      btn.disabled = true;
+      btn.textContent = "Meminta izin...";
+      statusEl.textContent = "";
+
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.Notifications.requestPermission();
+          if (OneSignal.Notifications.permission) {
+            statusEl.textContent = "Berhasil! Notifikasi sudah diizinkan.";
+            statusEl.style.color = "#0f766e";
+            btn.textContent = "Sudah Aktif";
+          } else {
+            statusEl.textContent = "Izin ditolak atau diblokir browser. Coba cek pengaturan situs.";
+            statusEl.style.color = "#b91c1c";
+            btn.disabled = false;
+            btn.textContent = "Coba Lagi";
+          }
+        } catch (err) {
+          statusEl.textContent = "Gagal: " + err.message;
+          statusEl.style.color = "#b91c1c";
+          btn.disabled = false;
+          btn.textContent = "Aktifkan Notifikasi";
+        }
+      });
+    }
   </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      min-height: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(160deg, #ffe4ec 0%, #fbcfe8 48%, #f472b6 100%);
-      color: #831843;
-      position: relative;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Layar Depan Full Foto */
-    .cover-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background-color: #000000;
+      background-color: #f1f5f9;
+      color: #0f172a;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 0 20px 44px;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-
-    .cover-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .cover-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    /* Tombol kecil putih teks hitam */
-    .btn-open {
-      position: relative;
-      z-index: 2;
-      background-color: #ffffff;
-      color: #000000;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-      transition: transform 0.15s ease;
-    }
-
-    .btn-open:active {
-      transform: scale(0.95);
-    }
-
-    /* Halaman Kejutan Utama (bisa di-scroll) */
-    .main-stage {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 28px 18px 60px;
-      position: relative;
-    }
-
-    canvas#confetti {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    .floating-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .float-heart {
-      position: absolute;
-      bottom: -60px;
-      color: #ec4899;
-      opacity: 0.72;
-      animation: floatUp linear infinite;
-      filter: drop-shadow(0 2px 6px rgba(219, 39, 119, 0.25));
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) translateX(0) rotate(-6deg) scale(0.9); }
-      50% { transform: translateY(-55vh) translateX(14px) rotate(8deg) scale(1.05); }
-      100% { transform: translateY(-120vh) translateX(-10px) rotate(-6deg) scale(0.95); }
-    }
-
-    .card {
-      position: relative;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      color: #4a044e;
-      width: 100%;
-      max-width: 400px;
-      padding: 30px 22px 26px;
-      border-radius: 26px;
-      text-align: center;
-      border: 2px solid #fbcfe8;
-      box-shadow: 0 20px 50px rgba(190, 24, 93, 0.22);
-      transform: scale(0.92) translateY(16px);
-      opacity: 0;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-    }
-
-    .card.active {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #fce7f3;
-      color: #be185d;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      border: 1px solid #f9a8d4;
-    }
-
-    .character-wrap {
-      width: 180px;
-      height: 175px;
-      margin: 0 auto 8px;
-      animation: bounceSlow 2.4s ease-in-out infinite;
-    }
-
-    @keyframes bounceSlow {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .tail-wag {
-      transform-origin: 118px 136px;
-      animation: wag 1.6s ease-in-out infinite;
-    }
-
-    @keyframes wag {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(14deg); }
-    }
-
-    .wave-hand {
-      transform-origin: 126px 110px;
-      animation: wave 1.4s ease-in-out infinite;
-    }
-
-    @keyframes wave {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-18deg); }
-    }
-
-    .mini-heart {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulseHeart 1.5s ease-in-out infinite;
-    }
-
-    @keyframes pulseHeart {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
-
-    .flame {
-      transform-origin: 85px 62px;
-      animation: flicker 0.35s ease-in-out infinite alternate;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .flame.out {
-      opacity: 0;
-      transform: scale(0);
-    }
-
-    @keyframes flicker {
-      0% { transform: scale(1) rotate(-3deg); }
-      100% { transform: scale(1.12) rotate(3deg); }
-    }
-
-    h1 {
-      font-size: 22px;
-      line-height: 1.25;
-      color: #9d174d;
-      margin-bottom: 12px;
-    }
-
-    .wish-box {
-      padding: 16px;
-      background: #fff1f5;
-      border-left: 4px solid #ec4899;
-      border-radius: 14px;
-      text-align: left;
-      margin-bottom: 16px;
-    }
-
-    .wish-box p {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: #500724;
-      margin-bottom: 10px;
-    }
-
-    .wish-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .sign {
-      font-weight: 700;
-      color: #db2777;
-      text-align: right;
-      margin-top: 6px;
-    }
-
-    .btn-more {
-      width: 100%;
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, #db2777, #f472b6);
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28);
-    }
-
-    .btn-more:active {
-      transform: scale(0.97);
-    }
-
-    /* Bagian Reward Makanan */
-    .reward-card {
-      margin-top: 20px;
-      position: relative;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      color: #4a044e;
-      width: 100%;
-      max-width: 400px;
-      padding: 24px 20px 26px;
-      border-radius: 24px;
-      text-align: center;
-      border: 2px solid #fbcfe8;
-      box-shadow: 0 16px 40px rgba(190, 24, 93, 0.18);
-    }
-
-    .reward-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.5;
-      color: #9d174d;
-      margin-bottom: 18px;
-    }
-
-    .reward-arena {
-      position: relative;
-      width: 100%;
-      min-height: 185px;
-      background: #fff1f5;
-      border: 1.5px dashed #f9a8d4;
-      border-radius: 16px;
-      padding: 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      align-content: center;
-      overflow: hidden;
-    }
-
-    .btn-food {
-      padding: 13px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      border: 2px solid #f472b6;
-      border-radius: 12px;
-      background: #ffffff;
-      color: #9d174d;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.12);
-      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
-      z-index: 2;
-      touch-action: manipulation;
-    }
-
-    .btn-food:active {
-      transform: scale(0.95);
-    }
-
-    .btn-food.runaway {
-      transition: left 0.18s ease, top 0.18s ease;
-    }
-
-    /* Pop-up Modal Hadiah */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(74, 4, 78, 0.55);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 20px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
-
-    .modal-overlay.show {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .modal-box {
+    .card {
       background: #ffffff;
-      border: 2px solid #fbcfe8;
-      border-radius: 24px;
-      padding: 28px 22px 24px;
       width: 100%;
-      max-width: 340px;
+      max-width: 380px;
+      padding: 32px 24px;
+      border-radius: 16px;
       text-align: center;
-      box-shadow: 0 24px 50px rgba(131, 24, 67, 0.3);
-      transform: scale(0.88);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
     }
-
-    .modal-overlay.show .modal-box {
-      transform: scale(1);
-    }
-
-    .modal-emoji {
-      font-size: 40px;
+    h2 {
+      font-size: 20px;
       margin-bottom: 10px;
+      color: #0f172a;
     }
-
-    .modal-text {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.5;
-      color: #9d174d;
-      margin-bottom: 20px;
-    }
-
-    .btn-close-modal {
-      background: linear-gradient(135deg, #db2777, #f472b6);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 26px;
+    p {
       font-size: 14px;
-      font-weight: 700;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    button {
+      width: 100%;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #1e3a8a;
+      border: none;
+      border-radius: 10px;
       cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover { background-color: #172554; }
+    button:disabled { background-color: #94a3b8; cursor: not-allowed; }
+    #status {
+      margin-top: 16px;
+      margin-bottom: 0;
+      font-size: 13px;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
-  <!-- Halaman Depan Full Foto -->
-  <div class="cover-screen" id="cover">
-    <img src="foto.png" alt="Foto Spesial" class="cover-photo">
-    <button class="btn-open" onclick="bukaKejutan()">Tiup Lilin dan Buka Ucapan</button>
+  <div class="card">
+    <h2>Tes Tampilan</h2>
+    <p>Klik tombol di bawah, lalu pilih <b>Allow / Izinkan</b> saat pop-up browser muncul.</p>
+    <button id="btn-izin" onclick="aktifkanNotifikasi()">Aktifkan Notifikasi</button>
+    <p id="status"></p>
   </div>
-
-  <canvas id="confetti"></canvas>
-  <div class="floating-layer" id="hearts-bg"></div>
-
-  <!-- Halaman Animasi, Ucapan & Reward -->
-  <div class="main-stage">
-    <div class="card" id="main-card">
-      <div class="badge">1 Januari 2027 ♥</div>
-
-      <div class="character-wrap">
-        <svg viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-          <g class="mini-heart" fill="#f43f5e">
-            <path d="M28,54 C28,49 21,49 21,54 C21,59 28,63 28,65 C28,63 35,59 35,54 C35,49 28,49 28,54 Z"/>
-          </g>
-          <g class="mini-heart" fill="#ec4899" style="animation-delay: 0.4s;">
-            <path d="M148,46 C148,42 142,42 142,46 C142,50 148,54 148,56 C148,54 154,50 154,46 C154,42 148,42 148,46 Z"/>
-          </g>
-          <g class="mini-heart" fill="#fb7185" style="animation-delay: 0.8s;">
-            <path d="M142,84 C142,81 138,81 138,84 C138,87 142,89 142,91 C142,89 146,87 146,84 C146,81 142,81 142,84 Z"/>
-          </g>
-
-          <g class="tail-wag">
-            <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#f9a8d4" stroke-width="11" stroke-linecap="round"/>
-            <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-          </g>
-
-          <polygon points="48,66 56,30 78,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="54,59 58,38 71,50" fill="#fbcfe8"/>
-          <polygon points="122,66 114,30 92,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="116,59 112,38 99,50" fill="#fbcfe8"/>
-
-          <polygon points="85,12 67,46 103,46" fill="#ec4899"/>
-          <path d="M72,38 L98,38" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="85" cy="12" r="5" fill="#fde047"/>
-
-          <ellipse cx="85" cy="128" rx="38" ry="32" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-          <path d="M85,112 L75,107 L75,117 Z" fill="#f472b6"/>
-          <path d="M85,112 L95,107 L95,117 Z" fill="#f472b6"/>
-          <circle cx="85" cy="112" r="3" fill="#be185d"/>
-
-          <ellipse cx="85" cy="78" rx="42" ry="35" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-
-          <g stroke="#f472b6" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
-            <line x1="42" y1="80" x2="54" y2="82"/>
-            <line x1="41" y1="88" x2="54" y2="87"/>
-            <line x1="128" y1="80" x2="116" y2="82"/>
-            <line x1="129" y1="88" x2="116" y2="87"/>
-          </g>
-
-          <ellipse cx="60" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
-          <ellipse cx="110" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
-
-          <circle cx="67" cy="74" r="4.8" fill="#3f1d38"/>
-          <circle cx="68.8" cy="72.2" r="1.7" fill="#ffffff"/>
-          <circle cx="103" cy="74" r="4.8" fill="#3f1d38"/>
-          <circle cx="104.8" cy="72.2" r="1.7" fill="#ffffff"/>
-
-          <path d="M85,84 C85,81 81,81 81,84 C81,86 85,88 85,89 C85,88 89,86 89,84 C89,81 85,81 85,84 Z" fill="#ec4899"/>
-          <path d="M77,92 Q81,96 85,92 Q89,96 93,92" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round"/>
-
-          <g class="wave-hand">
-            <ellipse cx="130" cy="110" rx="10" ry="17" transform="rotate(-28 130 110)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-          </g>
-
-          <g transform="translate(0, 28)">
-            <ellipse cx="85" cy="112" rx="34" ry="7" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
-            <rect x="61" y="88" width="48" height="24" rx="6" fill="#f472b6"/>
-            <path d="M61,94 Q67,102 73,94 Q79,102 85,94 Q91,102 97,94 Q103,102 109,94 L109,88 Q109,84 103,84 L67,84 Q61,84 61,88 Z" fill="#fff5f7"/>
-            <path d="M85,103 C85,100 81,100 81,103 C81,106 85,108 85,109 C85,108 89,106 89,103 C89,100 85,100 85,103 Z" fill="#fff1f5"/>
-            <rect x="82" y="66" width="6" height="18" rx="2" fill="#fbcfe8" stroke="#db2777" stroke-width="1"/>
-            <g class="flame" id="flame">
-              <path d="M85,52 C91,60 91,67 85,67 C79,67 79,60 85,52 Z" fill="#f97316"/>
-              <path d="M85,57 C88,61 88,65 85,65 C82,65 82,61 85,57 Z" fill="#fef08a"/>
-            </g>
-          </g>
-
-          <ellipse cx="48" cy="119" rx="10" ry="14" transform="rotate(35 48 119)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-        </svg>
-      </div>
-
-      <h1>Selamat Ulang Tahun ke-22, Sayang!</h1>
-
-      <div class="wish-box">
-        <p>Selamat ulang tahun ke-22, Sayang! 🤍</p>
-        <p>Semoga di usia yang baru ini, sayang selalu diberikan umur yang barokah, sehat selalu, diberi kelancaran karir, serta rezeki yang terus mengalir lancar. Semoga sayang juga selalu dijauhkan dari segala musibah dan penyakit wabil khusus 2026 yg 2x operasi, dan dikelilingi hal-hal baik setiap harinya.</p>
-        <p>Mas selalu berharap dan mendoakan yang terbaik buat sayang dan juga untuk hubungan kita ke depannya. Maaf ya kalau selama ini ada perkataan atau perbuatan dari mas yang bikin sayang sakit hati atau sampai menangis. Terima kasih sudah selalu sabar dan tetap nemenin mas sampai hari ini.</p>
-        <p>Sekali lagi, selamat ulang tahun ya Sayang. Bahagia terus! 💖</p>
-        <p class="sign">— Your Handsome Boy (Mada) ♥</p>
-      </div>
-
-      <button class="btn-more" onclick="spawnConfetti(90)">Tabur Love & Konfeti Lagi! ♥</button>
-    </div>
-
-    <!-- Bagian Reward Makanan -->
-    <div class="reward-card">
-      <div class="badge">Reward Spesial</div>
-      <p class="reward-title">Sebagai reward, pilih salah satu makanan di bawah ini, nanti ku traktir 4x selama bulan Januari</p>
-
-      <div class="reward-arena" id="arena">
-        <button class="btn-food" onclick="pilihMakanan('Salad')">🥗 Salad</button>
-        <button class="btn-food" onclick="pilihMakanan('Kukusan')">🥦 Kukusan</button>
-        <button class="btn-food runaway" id="btn-bakso" onclick="kabur(this, event)">🍜 Bakso</button>
-        <button class="btn-food runaway" id="btn-seblak" onclick="kabur(this, event)">🌶️ Seblak</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Pop-up Hadiah -->
-  <div class="modal-overlay" id="reward-modal">
-    <div class="modal-box">
-      <div class="modal-emoji">🎉💖</div>
-      <p class="modal-text" id="modal-text"></p>
-      <button class="btn-close-modal" onclick="tutupModal()">Oke, Siap! ♥</button>
-    </div>
-  </div>
-
-  <script>
-    const heartColors = ["#ec4899", "#f472b6", "#fb7185", "#f9a8d4", "#e11d48"];
-    const heartsBg = document.getElementById("hearts-bg");
-    for (let i = 0; i < 16; i++) {
-      const h = document.createElement("div");
-      h.className = "float-heart";
-      h.textContent = "❤";
-      h.style.left = Math.random() * 94 + "%";
-      h.style.fontSize = 16 + Math.random() * 18 + "px";
-      h.style.color = heartColors[i % heartColors.length];
-      h.style.animationDuration = 8 + Math.random() * 7 + "s";
-      h.style.animationDelay = Math.random() * 5 + "s";
-      heartsBg.appendChild(h);
-    }
-
-    const confettiColors = ["#ec4899", "#f472b6", "#fb7185", "#fbcfe8", "#fde047", "#ffffff"];
-    const canvas = document.getElementById("confetti");
-    const ctx = canvas.getContext("2d");
-    let pieces = [];
-    let animId = null;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    function spawnConfetti(count) {
-      for (let i = 0; i < count; i++) {
-        pieces.push({
-          x: Math.random() * canvas.width,
-          y: -10 - Math.random() * 100,
-          w: 6 + Math.random() * 6,
-          h: 6 + Math.random() * 8,
-          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-          vx: (Math.random() - 0.5) * 4,
-          vy: 3 + Math.random() * 4,
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 10,
-          isHeart: Math.random() > 0.55,
-        });
-      }
-      if (!animId) animateConfetti();
-    }
-
-    function drawHeart(x, y, size, color) {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      const topCurveHeight = size * 0.3;
-      ctx.moveTo(x, y + topCurveHeight);
-      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
-      ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
-      ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
-      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
-      ctx.fill();
-    }
-
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pieces.forEach((p, idx) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vrot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rot * Math.PI) / 180);
-        if (p.isHeart) {
-          drawHeart(0, -p.w / 2, p.w + 4, p.color);
-        } else {
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        }
-        ctx.restore();
-        if (p.y > canvas.height + 20) pieces.splice(idx, 1);
-      });
-      if (pieces.length > 0) {
-        animId = requestAnimationFrame(animateConfetti);
-      } else {
-        animId = null;
-      }
-    }
-
-    function bukaKejutan() {
-      document.getElementById("cover").classList.add("hidden");
-      document.getElementById("main-card").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(() => {
-        document.getElementById("flame").classList.add("out");
-        spawnConfetti(120);
-      }, 450);
-    }
-
-    // Tombol Bakso & Seblak lari ke posisi acak saat diklik
-    function kabur(btn, event) {
-      if (event) event.preventDefault();
-      const arena = document.getElementById("arena");
-      const maxX = Math.max(10, arena.clientWidth - btn.offsetWidth - 16);
-      const maxY = Math.max(10, arena.clientHeight - btn.offsetHeight - 16);
-
-      const newX = Math.floor(Math.random() * maxX) + 8;
-      const newY = Math.floor(Math.random() * maxY) + 8;
-
-      btn.style.position = "absolute";
-      btn.style.left = newX + "px";
-      btn.style.top = newY + "px";
-      btn.style.zIndex = "5";
-    }
-
-    // Pop-up saat pilih Salad atau Kukusan
-    function pilihMakanan(nama) {
-      const text = `Selamat!! Anda Berhak Mendapatkan Hadiah Traktir ${nama} 4x selama bulan Januari`;
-      document.getElementById("modal-text").textContent = text;
-      document.getElementById("reward-modal").classList.add("show");
-      spawnConfetti(100);
-    }
-
-    function tutupModal() {
-      document.getElementById("reward-modal").classList.remove("show");
-    }
-  </script>
 </body>
 </html>
