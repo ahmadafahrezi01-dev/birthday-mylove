@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hai!</title>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "8eb5cd5b-b7e7-47a2-8d17-4c5f17c59a20",
+      });
+    });
+  </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 40px;">
+  <h2>Tes Halaman</h2>
+  <p>Kalau muncul izin notifikasi, klik Izinkan/Allow ya.</p>
+</body>
+</html>
