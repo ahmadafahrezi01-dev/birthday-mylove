@@ -155,6 +155,13 @@
       animation: bounceSlow 2.4s ease-in-out infinite;
     }
 
+    .custom-character {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
     @keyframes bounceSlow {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
@@ -401,74 +408,7 @@
       <div class="badge">1 Januari 2027 ♥</div>
 
       <div class="character-wrap">
-        <svg viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-          <g class="mini-heart" fill="#f43f5e">
-            <path d="M28,54 C28,49 21,49 21,54 C21,59 28,63 28,65 C28,63 35,59 35,54 C35,49 28,49 28,54 Z"/>
-          </g>
-          <g class="mini-heart" fill="#ec4899" style="animation-delay: 0.4s;">
-            <path d="M148,46 C148,42 142,42 142,46 C142,50 148,54 148,56 C148,54 154,50 154,46 C154,42 148,42 148,46 Z"/>
-          </g>
-          <g class="mini-heart" fill="#fb7185" style="animation-delay: 0.8s;">
-            <path d="M142,84 C142,81 138,81 138,84 C138,87 142,89 142,91 C142,89 146,87 146,84 C146,81 142,81 142,84 Z"/>
-          </g>
-
-          <g class="tail-wag">
-            <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#f9a8d4" stroke-width="11" stroke-linecap="round"/>
-            <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-          </g>
-
-          <polygon points="48,66 56,30 78,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="54,59 58,38 71,50" fill="#fbcfe8"/>
-          <polygon points="122,66 114,30 92,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="116,59 112,38 99,50" fill="#fbcfe8"/>
-
-          <polygon points="85,12 67,46 103,46" fill="#ec4899"/>
-          <path d="M72,38 L98,38" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="85" cy="12" r="5" fill="#fde047"/>
-
-          <ellipse cx="85" cy="128" rx="38" ry="32" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-          <path d="M85,112 L75,107 L75,117 Z" fill="#f472b6"/>
-          <path d="M85,112 L95,107 L95,117 Z" fill="#f472b6"/>
-          <circle cx="85" cy="112" r="3" fill="#be185d"/>
-
-          <ellipse cx="85" cy="78" rx="42" ry="35" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-
-          <g stroke="#f472b6" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
-            <line x1="42" y1="80" x2="54" y2="82"/>
-            <line x1="41" y1="88" x2="54" y2="87"/>
-            <line x1="128" y1="80" x2="116" y2="82"/>
-            <line x1="129" y1="88" x2="116" y2="87"/>
-          </g>
-
-          <ellipse cx="60" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
-          <ellipse cx="110" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
-
-          <circle cx="67" cy="74" r="4.8" fill="#3f1d38"/>
-          <circle cx="68.8" cy="72.2" r="1.7" fill="#ffffff"/>
-          <circle cx="103" cy="74" r="4.8" fill="#3f1d38"/>
-          <circle cx="104.8" cy="72.2" r="1.7" fill="#ffffff"/>
-
-          <path d="M85,84 C85,81 81,81 81,84 C81,86 85,88 85,89 C85,88 89,86 89,84 C89,81 85,81 85,84 Z" fill="#ec4899"/>
-          <path d="M77,92 Q81,96 85,92 Q89,96 93,92" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round"/>
-
-          <g class="wave-hand">
-            <ellipse cx="130" cy="110" rx="10" ry="17" transform="rotate(-28 130 110)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-          </g>
-
-          <g transform="translate(0, 28)">
-            <ellipse cx="85" cy="112" rx="34" ry="7" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
-            <rect x="61" y="88" width="48" height="24" rx="6" fill="#f472b6"/>
-            <path d="M61,94 Q67,102 73,94 Q79,102 85,94 Q91,102 97,94 Q103,102 109,94 L109,88 Q109,84 103,84 L67,84 Q61,84 61,88 Z" fill="#fff5f7"/>
-            <path d="M85,103 C85,100 81,100 81,103 C81,106 85,108 85,109 C85,108 89,106 89,103 C89,100 85,100 85,103 Z" fill="#fff1f5"/>
-            <rect x="82" y="66" width="6" height="18" rx="2" fill="#fbcfe8" stroke="#db2777" stroke-width="1"/>
-            <g class="flame" id="flame">
-              <path d="M85,52 C91,60 91,67 85,67 C79,67 79,60 85,52 Z" fill="#f97316"/>
-              <path d="M85,57 C88,61 88,65 85,65 C82,65 82,61 85,57 Z" fill="#fef08a"/>
-            </g>
-          </g>
-
-          <ellipse cx="48" cy="119" rx="10" ry="14" transform="rotate(35 48 119)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-        </svg>
+        <img src="karakter.png" alt="Karakter Ulang Tahun" class="custom-character">
       </div>
 
       <h1>Happy Birthday Mylove!</h1>
@@ -595,7 +535,6 @@
       document.getElementById("main-card").classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => {
-        document.getElementById("flame").classList.add("out");
         spawnConfetti(120);
       }, 450);
     }
