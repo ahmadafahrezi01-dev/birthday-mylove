@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selamat Ulang Tahun, Tika!</title>
+  <title>Selamat Ulang Tahun, Tika! 🎂</title>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     const pathParts = window.location.pathname.split("/").filter(Boolean);
@@ -45,7 +45,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 20;
+      z-index: 25;
     }
 
     .floating-layer {
@@ -77,8 +77,8 @@
       background: rgba(255, 255, 255, 0.96);
       color: #4a044e;
       width: 100%;
-      max-width: 400px;
-      padding: 32px 24px 28px;
+      max-width: 410px;
+      padding: 28px 20px 24px;
       border-radius: 26px;
       text-align: center;
       border: 2px solid #fbcfe8;
@@ -95,10 +95,10 @@
       display: inline-block;
       background: #fce7f3;
       color: #be185d;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.6px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
       text-transform: uppercase;
@@ -107,15 +107,15 @@
 
     /* Animasi kucing putih lucu */
     .character-wrap {
-      width: 190px;
-      height: 185px;
+      width: 175px;
+      height: 170px;
       margin: 0 auto 8px;
       animation: bounceSlow 2.4s ease-in-out infinite;
     }
 
     @keyframes bounceSlow {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
+      50% { transform: translateY(-8px); }
     }
 
     .tail-wag {
@@ -166,17 +166,17 @@
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1.25;
       color: #9d174d;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .subtitle {
-      font-size: 14px;
+      font-size: 13.5px;
       color: #831843;
       opacity: 0.85;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       line-height: 1.5;
     }
 
@@ -198,10 +198,71 @@
       transform: scale(0.97);
     }
 
+    /* Bingkai Polaroid Foto */
+    .photo-container {
+      display: none;
+      margin-top: 18px;
+      perspective: 1000px;
+      animation: unfold 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .photo-container.show {
+      display: block;
+    }
+
+    @keyframes unfold {
+      from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+      to { opacity: 1; transform: scale(1) rotate(-1deg); }
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(157, 23, 77, 0.15);
+      border: 1px solid #fce7f3;
+      position: relative;
+    }
+
+    /* Sticker pita / tape di polaroid */
+    .polaroid::before {
+      content: "🎀 Our Memory 🎀";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      background: #fce7f3;
+      color: #db2777;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: 4px;
+      border: 1px dashed #f472b6;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .polaroid-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #f3f4f6;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      font-family: "Courier New", Courier, monospace, cursive;
+      font-weight: bold;
+      font-size: 14px;
+      color: #be185d;
+      letter-spacing: 0.5px;
+    }
+
     .wish-box {
       display: none;
-      margin-top: 20px;
-      padding: 18px 16px;
+      margin-top: 16px;
+      padding: 16px;
       background: #fff1f5;
       border-left: 4px solid #ec4899;
       border-radius: 14px;
@@ -219,8 +280,8 @@
     }
 
     .wish-box p {
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: 13.5px;
+      line-height: 1.6;
       color: #500724;
       margin-bottom: 10px;
     }
@@ -339,6 +400,14 @@
 
     <button class="btn-action" id="btn-wish" onclick="tiupLilin()">Tiup Lilin & Buka Ucapan ♥</button>
 
+    <!-- Bingkai Polaroid Foto -->
+    <div class="photo-container" id="photo-box">
+      <div class="polaroid">
+        <img src="foto.jpg" alt="Tika" class="polaroid-img" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80';">
+        <div class="polaroid-caption">Tika & Mada 💕</div>
+      </div>
+    </div>
+
     <div class="wish-box" id="wish-box">
       <p>Selamat bertambah usia, Tika! Semoga di umur 22 ini semua langkahmu dilancarkan—sehat terus, makin bahagia, dan selalu diberi kemudahan di setiap rencana dan kegiatanmu.</p>
       <p>Terima kasih sudah selalu hadir dan bikin hari-hari terasa lebih hangat dan ringan. Tetap jadi Tika yang manis dan penuh semangat ya! 💖</p>
@@ -434,6 +503,7 @@
     let sudahDitiup = false;
     function tiupLilin() {
       document.getElementById("flame").classList.add("out");
+      document.getElementById("photo-box").classList.add("show");
       document.getElementById("wish-box").classList.add("show");
       spawnConfetti(110);
 
