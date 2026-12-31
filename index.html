@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selamat Ulang Tahun, Tika! 🎂</title>
+  <title>Selamat Ulang Tahun, Tika!</title>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     const pathParts = window.location.pathname.split("/").filter(Boolean);
@@ -30,11 +30,66 @@
       background: linear-gradient(160deg, #ffe4ec 0%, #fbcfe8 48%, #f472b6 100%);
       color: #831843;
       min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Layar Depan Full Foto */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: #000000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 20px 44px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .cover-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Tombol kecil putih teks hitam */
+    .btn-open {
+      position: relative;
+      z-index: 2;
+      background-color: #ffffff;
+      color: #000000;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-open:active {
+      transform: scale(0.95);
+    }
+
+    /* Halaman Kejutan Utama */
+    .main-stage {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      overflow-x: hidden;
       position: relative;
     }
 
@@ -77,18 +132,20 @@
       background: rgba(255, 255, 255, 0.96);
       color: #4a044e;
       width: 100%;
-      max-width: 410px;
-      padding: 28px 20px 24px;
+      max-width: 400px;
+      padding: 30px 22px 26px;
       border-radius: 26px;
       text-align: center;
       border: 2px solid #fbcfe8;
       box-shadow: 0 20px 50px rgba(190, 24, 93, 0.22);
-      animation: popIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: scale(0.92) translateY(16px);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
     }
 
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.85) translateY(20px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    .card.active {
+      transform: scale(1) translateY(0);
+      opacity: 1;
     }
 
     .badge {
@@ -105,10 +162,9 @@
       border: 1px solid #f9a8d4;
     }
 
-    /* Animasi kucing putih lucu */
     .character-wrap {
-      width: 175px;
-      height: 170px;
+      width: 180px;
+      height: 175px;
       margin: 0 auto 8px;
       animation: bounceSlow 2.4s ease-in-out infinite;
     }
@@ -152,7 +208,7 @@
     .flame {
       transform-origin: 85px 62px;
       animation: flicker 0.35s ease-in-out infinite alternate;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .flame.out {
@@ -169,119 +225,21 @@
       font-size: 22px;
       line-height: 1.25;
       color: #9d174d;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 13.5px;
-      color: #831843;
-      opacity: 0.85;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-
-    .btn-action {
-      width: 100%;
-      padding: 13px 20px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, #db2777, #f472b6);
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.32);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .btn-action:active {
-      transform: scale(0.97);
-    }
-
-    /* Bingkai Polaroid Foto */
-    .photo-container {
-      display: none;
-      margin-top: 18px;
-      perspective: 1000px;
-      animation: unfold 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-
-    .photo-container.show {
-      display: block;
-    }
-
-    @keyframes unfold {
-      from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
-      to { opacity: 1; transform: scale(1) rotate(-1deg); }
-    }
-
-    .polaroid {
-      background: #ffffff;
-      padding: 12px 12px 18px;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(157, 23, 77, 0.15);
-      border: 1px solid #fce7f3;
-      position: relative;
-    }
-
-    /* Sticker pita / tape di polaroid */
-    .polaroid::before {
-      content: "🎀 Our Memory 🎀";
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-1deg);
-      background: #fce7f3;
-      color: #db2777;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 14px;
-      border-radius: 4px;
-      border: 1px dashed #f472b6;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
-
-    .polaroid-img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid #f3f4f6;
-      display: block;
-    }
-
-    .polaroid-caption {
-      margin-top: 10px;
-      font-family: "Courier New", Courier, monospace, cursive;
-      font-weight: bold;
-      font-size: 14px;
-      color: #be185d;
-      letter-spacing: 0.5px;
+      margin-bottom: 12px;
     }
 
     .wish-box {
-      display: none;
-      margin-top: 16px;
       padding: 16px;
       background: #fff1f5;
       border-left: 4px solid #ec4899;
       border-radius: 14px;
       text-align: left;
-      animation: fadeSlide 0.5s ease forwards;
-    }
-
-    .wish-box.show {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      margin-bottom: 16px;
     }
 
     .wish-box p {
       font-size: 13.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #500724;
       margin-bottom: 10px;
     }
@@ -296,127 +254,124 @@
       text-align: right;
       margin-top: 6px;
     }
+
+    .btn-more {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #db2777, #f472b6);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28);
+    }
+
+    .btn-more:active {
+      transform: scale(0.97);
+    }
   </style>
 </head>
 <body>
+  <!-- Halaman Depan Full Foto -->
+  <div class="cover-screen" id="cover">
+    <img src="foto.png" alt="Foto Spesial" class="cover-photo">
+    <button class="btn-open" onclick="bukaKejutan()">Tiup Lilin dan Buka Ucapan</button>
+  </div>
+
   <canvas id="confetti"></canvas>
   <div class="floating-layer" id="hearts-bg"></div>
 
-  <div class="card">
-    <div class="badge">1 Januari 2027 ♥</div>
+  <!-- Halaman Animasi & Ucapan -->
+  <div class="main-stage">
+    <div class="card" id="main-card">
+      <div class="badge">1 Januari 2027 ♥</div>
 
-    <!-- Karakter Kucing Putih Lucu Pegang Kue Pink -->
-    <div class="character-wrap">
-      <svg viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-        <!-- Love kecil di sekitar kucing -->
-        <g class="mini-heart" fill="#f43f5e">
-          <path d="M28,54 C28,49 21,49 21,54 C21,59 28,63 28,65 C28,63 35,59 35,54 C35,49 28,49 28,54 Z"/>
-        </g>
-        <g class="mini-heart" fill="#ec4899" style="animation-delay: 0.4s;">
-          <path d="M148,46 C148,42 142,42 142,46 C142,50 148,54 148,56 C148,54 154,50 154,46 C154,42 148,42 148,46 Z"/>
-        </g>
-        <g class="mini-heart" fill="#fb7185" style="animation-delay: 0.8s;">
-          <path d="M142,84 C142,81 138,81 138,84 C138,87 142,89 142,91 C142,89 146,87 146,84 C146,81 142,81 142,84 Z"/>
-        </g>
-
-        <!-- Ekor kucing putih melambai -->
-        <g class="tail-wag">
-          <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#f9a8d4" stroke-width="11" stroke-linecap="round"/>
-          <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-        </g>
-
-        <!-- Telinga Kucing Putih -->
-        <polygon points="48,66 56,30 78,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
-        <polygon points="54,59 58,38 71,50" fill="#fbcfe8"/>
-        <polygon points="122,66 114,30 92,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
-        <polygon points="116,59 112,38 99,50" fill="#fbcfe8"/>
-
-        <!-- Topi Ulang Tahun Pink -->
-        <polygon points="85,12 67,46 103,46" fill="#ec4899"/>
-        <path d="M72,38 L98,38" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="85" cy="12" r="5" fill="#fde047"/>
-
-        <!-- Badan -->
-        <ellipse cx="85" cy="128" rx="38" ry="32" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-        <!-- Pita kecil di dada -->
-        <path d="M85,112 L75,107 L75,117 Z" fill="#f472b6"/>
-        <path d="M85,112 L95,107 L95,117 Z" fill="#f472b6"/>
-        <circle cx="85" cy="112" r="3" fill="#be185d"/>
-
-        <!-- Kepala Kucing Putih -->
-        <ellipse cx="85" cy="78" rx="42" ry="35" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-
-        <!-- Kumis -->
-        <g stroke="#f472b6" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
-          <line x1="42" y1="80" x2="54" y2="82"/>
-          <line x1="41" y1="88" x2="54" y2="87"/>
-          <line x1="128" y1="80" x2="116" y2="82"/>
-          <line x1="129" y1="88" x2="116" y2="87"/>
-        </g>
-
-        <!-- Pipi Merona -->
-        <ellipse cx="60" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
-        <ellipse cx="110" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
-
-        <!-- Mata Berbinar -->
-        <circle cx="67" cy="74" r="4.8" fill="#3f1d38"/>
-        <circle cx="68.8" cy="72.2" r="1.7" fill="#ffffff"/>
-        <circle cx="103" cy="74" r="4.8" fill="#3f1d38"/>
-        <circle cx="104.8" cy="72.2" r="1.7" fill="#ffffff"/>
-
-        <!-- Hidung Love Pink & Senyum -->
-        <path d="M85,84 C85,81 81,81 81,84 C81,86 85,88 85,89 C85,88 89,86 89,84 C89,81 85,81 85,84 Z" fill="#ec4899"/>
-        <path d="M77,92 Q81,96 85,92 Q89,96 93,92" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round"/>
-
-        <!-- Tangan kanan melambai -->
-        <g class="wave-hand">
-          <ellipse cx="130" cy="110" rx="10" ry="17" transform="rotate(-28 130 110)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-        </g>
-
-        <!-- Kue Ulang Tahun Pink -->
-        <g transform="translate(0, 28)">
-          <!-- Piring -->
-          <ellipse cx="85" cy="112" rx="34" ry="7" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
-          <!-- Layer kue -->
-          <rect x="61" y="88" width="48" height="24" rx="6" fill="#f472b6"/>
-          <path d="M61,94 Q67,102 73,94 Q79,102 85,94 Q91,102 97,94 Q103,102 109,94 L109,88 Q109,84 103,84 L67,84 Q61,84 61,88 Z" fill="#fff5f7"/>
-          <!-- Love kecil di kue -->
-          <path d="M85,103 C85,100 81,100 81,103 C81,106 85,108 85,109 C85,108 89,106 89,103 C89,100 85,100 85,103 Z" fill="#fff1f5"/>
-          <!-- Lilin -->
-          <rect x="82" y="66" width="6" height="18" rx="2" fill="#fbcfe8" stroke="#db2777" stroke-width="1"/>
-          <g class="flame" id="flame">
-            <path d="M85,52 C91,60 91,67 85,67 C79,67 79,60 85,52 Z" fill="#f97316"/>
-            <path d="M85,57 C88,61 88,65 85,65 C82,65 82,61 85,57 Z" fill="#fef08a"/>
+      <div class="character-wrap">
+        <svg viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <g class="mini-heart" fill="#f43f5e">
+            <path d="M28,54 C28,49 21,49 21,54 C21,59 28,63 28,65 C28,63 35,59 35,54 C35,49 28,49 28,54 Z"/>
           </g>
-        </g>
+          <g class="mini-heart" fill="#ec4899" style="animation-delay: 0.4s;">
+            <path d="M148,46 C148,42 142,42 142,46 C142,50 148,54 148,56 C148,54 154,50 154,46 C154,42 148,42 148,46 Z"/>
+          </g>
+          <g class="mini-heart" fill="#fb7185" style="animation-delay: 0.8s;">
+            <path d="M142,84 C142,81 138,81 138,84 C138,87 142,89 142,91 C142,89 146,87 146,84 C146,81 142,81 142,84 Z"/>
+          </g>
 
-        <!-- Tangan kiri pegang kue -->
-        <ellipse cx="48" cy="119" rx="10" ry="14" transform="rotate(35 48 119)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
-      </svg>
-    </div>
+          <g class="tail-wag">
+            <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#f9a8d4" stroke-width="11" stroke-linecap="round"/>
+            <path d="M114,136 C138,136 148,116 142,102" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+          </g>
 
-    <h1>Selamat Ulang Tahun ke-22, Tika!</h1>
-    <p class="subtitle">Coba tiup lilinnya dulu dengan klik tombol di bawah ya 💕</p>
+          <polygon points="48,66 56,30 78,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="54,59 58,38 71,50" fill="#fbcfe8"/>
+          <polygon points="122,66 114,30 92,50" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="116,59 112,38 99,50" fill="#fbcfe8"/>
 
-    <button class="btn-action" id="btn-wish" onclick="tiupLilin()">Tiup Lilin & Buka Ucapan ♥</button>
+          <polygon points="85,12 67,46 103,46" fill="#ec4899"/>
+          <path d="M72,38 L98,38" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="85" cy="12" r="5" fill="#fde047"/>
 
-    <!-- Bingkai Polaroid Foto -->
-    <div class="photo-container" id="photo-box">
-      <div class="polaroid">
-        <img src="foto.png" alt="Tika" class="polaroid-img" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80';">
-        <div class="polaroid-caption">Tika & Mada 💕</div>
+          <ellipse cx="85" cy="128" rx="38" ry="32" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
+          <path d="M85,112 L75,107 L75,117 Z" fill="#f472b6"/>
+          <path d="M85,112 L95,107 L95,117 Z" fill="#f472b6"/>
+          <circle cx="85" cy="112" r="3" fill="#be185d"/>
+
+          <ellipse cx="85" cy="78" rx="42" ry="35" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
+
+          <g stroke="#f472b6" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
+            <line x1="42" y1="80" x2="54" y2="82"/>
+            <line x1="41" y1="88" x2="54" y2="87"/>
+            <line x1="128" y1="80" x2="116" y2="82"/>
+            <line x1="129" y1="88" x2="116" y2="87"/>
+          </g>
+
+          <ellipse cx="60" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
+          <ellipse cx="110" cy="88" rx="7.5" ry="4.5" fill="#f472b6" opacity="0.5"/>
+
+          <circle cx="67" cy="74" r="4.8" fill="#3f1d38"/>
+          <circle cx="68.8" cy="72.2" r="1.7" fill="#ffffff"/>
+          <circle cx="103" cy="74" r="4.8" fill="#3f1d38"/>
+          <circle cx="104.8" cy="72.2" r="1.7" fill="#ffffff"/>
+
+          <path d="M85,84 C85,81 81,81 81,84 C81,86 85,88 85,89 C85,88 89,86 89,84 C89,81 85,81 85,84 Z" fill="#ec4899"/>
+          <path d="M77,92 Q81,96 85,92 Q89,96 93,92" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round"/>
+
+          <g class="wave-hand">
+            <ellipse cx="130" cy="110" rx="10" ry="17" transform="rotate(-28 130 110)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
+          </g>
+
+          <g transform="translate(0, 28)">
+            <ellipse cx="85" cy="112" rx="34" ry="7" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
+            <rect x="61" y="88" width="48" height="24" rx="6" fill="#f472b6"/>
+            <path d="M61,94 Q67,102 73,94 Q79,102 85,94 Q91,102 97,94 Q103,102 109,94 L109,88 Q109,84 103,84 L67,84 Q61,84 61,88 Z" fill="#fff5f7"/>
+            <path d="M85,103 C85,100 81,100 81,103 C81,106 85,108 85,109 C85,108 89,106 89,103 C89,100 85,100 85,103 Z" fill="#fff1f5"/>
+            <rect x="82" y="66" width="6" height="18" rx="2" fill="#fbcfe8" stroke="#db2777" stroke-width="1"/>
+            <g class="flame" id="flame">
+              <path d="M85,52 C91,60 91,67 85,67 C79,67 79,60 85,52 Z" fill="#f97316"/>
+              <path d="M85,57 C88,61 88,65 85,65 C82,65 82,61 85,57 Z" fill="#fef08a"/>
+            </g>
+          </g>
+
+          <ellipse cx="48" cy="119" rx="10" ry="14" transform="rotate(35 48 119)" fill="#ffffff" stroke="#f9a8d4" stroke-width="2.5"/>
+        </svg>
       </div>
-    </div>
 
-    <div class="wish-box" id="wish-box">
-      <p>Selamat bertambah usia, Tika! Semoga di umur 22 ini semua langkahmu dilancarkan—sehat terus, makin bahagia, dan selalu diberi kemudahan di setiap rencana dan kegiatanmu.</p>
-      <p>Terima kasih sudah selalu hadir dan bikin hari-hari terasa lebih hangat dan ringan. Tetap jadi Tika yang manis dan penuh semangat ya! 💖</p>
-      <p class="sign">— Dari Mada ♥</p>
+      <h1>Selamat Ulang Tahun ke-22, Tika!</h1>
+
+      <div class="wish-box">
+        <p>Selamat bertambah usia, Tika! Semoga di umur 22 ini semua langkahmu dilancarkan—sehat terus, makin bahagia, dan selalu diberi kemudahan di setiap rencana dan kegiatanmu.</p>
+        <p>Terima kasih sudah selalu hadir dan bikin hari-hari terasa lebih hangat dan ringan. Tetap jadi Tika yang manis dan penuh semangat ya! 💖</p>
+        <p class="sign">— Dari Mada ♥</p>
+      </div>
+
+      <button class="btn-more" onclick="spawnConfetti(90)">Tabur Love & Konfeti Lagi! ♥</button>
     </div>
   </div>
 
   <script>
-    // Love melayang di background
     const heartColors = ["#ec4899", "#f472b6", "#fb7185", "#f9a8d4", "#e11d48"];
     const heartsBg = document.getElementById("hearts-bg");
     for (let i = 0; i < 16; i++) {
@@ -431,7 +386,6 @@
       heartsBg.appendChild(h);
     }
 
-    // Konfeti warna pink & pastel
     const confettiColors = ["#ec4899", "#f472b6", "#fb7185", "#fbcfe8", "#fde047", "#ffffff"];
     const canvas = document.getElementById("confetti");
     const ctx = canvas.getContext("2d");
@@ -500,18 +454,13 @@
       }
     }
 
-    let sudahDitiup = false;
-    function tiupLilin() {
-      document.getElementById("flame").classList.add("out");
-      document.getElementById("photo-box").classList.add("show");
-      document.getElementById("wish-box").classList.add("show");
-      spawnConfetti(110);
-
-      const btn = document.getElementById("btn-wish");
-      if (!sudahDitiup) {
-        sudahDitiup = true;
-        btn.textContent = "Tabur Love & Konfeti Lagi! ♥";
-      }
+    function bukaKejutan() {
+      document.getElementById("cover").classList.add("hidden");
+      document.getElementById("main-card").classList.add("active");
+      setTimeout(() => {
+        document.getElementById("flame").classList.add("out");
+        spawnConfetti(120);
+      }, 450);
     }
   </script>
 </body>
